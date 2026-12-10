@@ -9,6 +9,7 @@ An AI agent skill and helper script for scheduled DingTalk group collaboration p
   - **Case B (`@mention` Copilot)**: Inspects quoted context, handles factual Q&A, material re-sending, and non-binding doc edits autonomously with a post-action report, while queuing schedule, staffing, scope/acceptance commitments, permissions, or ambiguous requests in `pending_decisions` for human sign-off.
   - **Case C (Noise Filtering)**: Appends unrelated message IDs to `handled_msg_ids` and refreshes `last_checked_time` silently without spamming the group.
 - **Reliable `dws` practices built in**: Clears proxy env vars to avoid local Go x509 proxy errors, keeps `--ai-tag=true` enabled on all outbound messages, uses Markdown channel for `@mentions` followed by read-back verification, and isolates `monitor_state.json` inside session scratch storage.
+- **Companion skill `dingtalk-group-mention`** (`skills/dingtalk-group-mention/`): Generalized protocol for triggering real blue-highlight `@mentions` (`[AT_USER:<staffId>:<displayName>]` / `[AT_ALL]`), optional requester-only free in-app DING notifications (`dws ding +send-personal --type app`), and cross-org `staffId` lookup/capture with private member mappings kept locally in `~/.config/dingtalk-group-mention/members.json` (template in `references/members.example.json`).
 
 ## Prerequisites
 
@@ -27,6 +28,14 @@ Preview target directories before copying:
 
 ```bash
 ./install.sh --dry-run
+```
+
+To also install the companion `dingtalk-group-mention` skill:
+
+```bash
+mkdir -p ~/.agents/skills/dingtalk-group-mention ~/.config/dingtalk-group-mention
+cp -R skills/dingtalk-group-mention/* ~/.agents/skills/dingtalk-group-mention/
+cp skills/dingtalk-group-mention/references/members.example.json ~/.config/dingtalk-group-mention/members.json
 ```
 
 ## Polling Script Usage

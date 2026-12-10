@@ -1,0 +1,22 @@
+{
+  "dws_profile": "<YOUR_DWS_PROFILE_ID>",
+  "default_links": {
+    "dashboard": "https://example.com/app/"
+  },
+  "members": [
+    {
+      "aliases": ["alice", "Alice", "产品负责人"],
+      "display_name": "Alice",
+      "staff_id": "<ORG_STAFF_ID_ALICE>",
+      "open_dingtalk_id": "<OPEN_DINGTALK_ID_ALICE>",
+      "org_note": "Primary collaboration org"
+    },
+    {
+      "aliases": ["bob", "Bob", "研发负责人"],
+      "display_name": "Bob",
+      "staff_id": "<ORG_STAFF_ID_BOB>",
+      "open_dingtalk_id": "<OPEN_DINGTALK_ID_BOB>",
+      "org_note": "Primary collaboration org"
+    }
+  ]
+}
