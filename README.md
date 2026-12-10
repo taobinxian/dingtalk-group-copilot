@@ -1,0 +1,45 @@
+# dingtalk-group-copilot
+
+An AI agent skill and helper script for scheduled DingTalk group collaboration powered by the `dws` CLI. It turns passive group monitoring into a three-tier copilot workflow: silent polling, versioned deliverable revision/upload/recall, and `@mention` triage with an explicit autonomous-vs-escalation boundary.
+
+## What It Covers
+
+- **Three-tier message triage**:
+  - **Case A (Deliverable Feedback)**: Revises target docs/decks/diagrams, bumps version numbers, uploads new files (`--ai-tag=true`), fetches new `openMessageId`s, recalls superseded files, and notifies the requester via Markdown `@mention` (avoiding raw ID leaks in plain-text replies).
+  - **Case B (`@mention` Copilot)**: Inspects quoted context, handles factual Q&A, material re-sending, and non-binding doc edits autonomously with a post-action report, while queuing schedule, staffing, scope/acceptance commitments, permissions, or ambiguous requests in `pending_decisions` for human sign-off.
+  - **Case C (Noise Filtering)**: Appends unrelated message IDs to `handled_msg_ids` and refreshes `last_checked_time` silently without spamming the group.
+- **Reliable `dws` practices built in**: Clears proxy env vars to avoid local Go x509 proxy errors, keeps `--ai-tag=true` enabled on all outbound messages, uses Markdown channel for `@mentions` followed by read-back verification, and isolates `monitor_state.json` inside session scratch storage.
+
+## Prerequisites
+
+- Authenticated `dws` CLI (`dws chat +chat-messages`, `dws contact +me`, `dws chat +messages-send`, `dws chat +messages-recall`)
+- Python 3.9+
+
+## Installation
+
+```bash
+git clone https://github.com/taobinxian/dingtalk-group-copilot.git
+cd dingtalk-group-copilot
+./install.sh
+```
+
+Preview target directories before copying:
+
+```bash
+./install.sh --dry-run
+```
+
+## Polling Script Usage
+
+```bash
+python3 ~/.agents/skills/dingtalk-group-copilot/scripts/poll_group.py \
+  --state /path/to/scratch/monitor_state.json \
+  --limit 25
+```
+
+- When no new relevant messages exist, it updates `last_checked_time` in `monitor_state.json` and exits silently.
+- When new messages arrive, it prints full JSON payloads for classification without modifying `last_checked_time` until handled.
+
+## License
+
+[MIT](./LICENSE)
