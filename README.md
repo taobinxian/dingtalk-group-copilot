@@ -1,5 +1,24 @@
 # dingtalk-group-copilot
 
+> **Superseded by [`taobinxian/im-copilot`](https://github.com/taobinxian/im-copilot)**
+>
+> This repository contains the legacy **scheduled-polling** skill (`poll_group.py`). It has been superseded by **[`im-copilot`](https://github.com/taobinxian/im-copilot)**, which upgrades to:
+> - **Real-time event streams** via `dws event +listen-im` (with 1.8s debounce merging)
+> - **8-second dual-channel owner self-commands** with strict 3-rule anti-false-trigger gating (`@yourself` / `/ai`, `@ai`, `@助手` / quoting AI replies)
+> - **Two-tier active-topic relevance tracking** for non-`@me` follow-up messages
+> - **Platform-extensible `IMAdapter` architecture** (DingTalk included; ready for Feishu & WeCom)
+>
+> **One-command migration:**
+> ```bash
+> git clone https://github.com/taobinxian/im-copilot.git
+> cd im-copilot
+> ./install.sh --remove-legacy
+> ```
+>
+> *(Note: The companion `skills/dingtalk-group-mention/` skill remains hosted here for backward compatibility.)*
+
+---
+
 An AI agent skill and helper script for scheduled DingTalk group collaboration powered by the `dws` CLI. It turns passive group monitoring into a three-tier copilot workflow: silent polling, versioned deliverable revision/upload/recall, and `@mention` triage with an explicit autonomous-vs-escalation boundary.
 
 ## What It Covers
